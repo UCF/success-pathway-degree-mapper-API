@@ -36,6 +36,7 @@ namespace DegreeMapperWebAPI
         {
             List<CustomCourseMapper> list_ccm = new List<CustomCourseMapper>();
             List<int> list_courseIds = new List<int>();
+            bool displayMultipleSemesters = true;
             using (SqlConnection cn = new SqlConnection(Database.DC_DegreeMapping))
             {
                 cn.Open();
@@ -49,7 +50,7 @@ namespace DegreeMapperWebAPI
                     while (dr.Read())
                     {
                         //Updated stored procedure GetCustomCourseMapper and add DisplayMultipleSemesters 6/22/2025
-                        bool displayMultipleSemesters = Convert.ToBoolean(dr["DisplayMultipleSemesters"].ToString());
+                        displayMultipleSemesters = Convert.ToBoolean(dr["DisplayMultipleSemesters"].ToString());
                         list_courseIds = dr["CourseIds"].ToString().Split(',').Select(Int32.Parse).ToList();
                         if (list_courseIds.Count > 0)
                         {
@@ -67,6 +68,11 @@ namespace DegreeMapperWebAPI
                 }
                 cn.Close();
             }
+            if (!displayMultipleSemesters)
+            {
+                return new List<CustomCourseMapper>();
+            }
+
             if (list_ccm.Count == 0 && degreeId > 0)
             {
                 GetUCFDefaultSemesterCourses(ref list_ccm, degreeId);
