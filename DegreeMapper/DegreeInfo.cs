@@ -38,6 +38,9 @@ namespace DegreeMapperWebAPI
         public string CareerPathURL { get; set; }
 
         public List<string> Notes { get; set; }
+
+        public List<string> GlobalNotes { get; set; } = new List<string>();
+
         #endregion
 
         public DegreeInfo()
@@ -119,8 +122,8 @@ namespace DegreeMapperWebAPI
                 foreach (Note n in list_ucfNotes.OrderBy(x => x.OrderBy))
                 {
                     di.Notes.Add(n.Value);
-                }
-
+                    di.GlobalNotes.Add(n.Value);
+				}
             }
             List<Note> list_partnerNotes = DegreeMapperWebAPI.Note.List(di.Id, null).Where(x => x.NoteType == listItemdId).OrderBy(x => x.OrderBy).ToList();
             if (list_partnerNotes.Count > 0)
