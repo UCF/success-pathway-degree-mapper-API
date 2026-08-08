@@ -39,7 +39,7 @@ namespace DegreeMapperWebAPI
 
         public List<string> Notes { get; set; }
 
-        public List<string> GlobalNotes { get; set; } = new List<string>();
+        public string GlobalCourseNotes { get; set; } = string.Empty;
 
         #endregion
 
@@ -72,7 +72,8 @@ namespace DegreeMapperWebAPI
                     di.UCFDegreeId = d.UCFDegreeId.Value;
                 }
                 di.GPA = d.GPA;
-                GetRequirement(ref di);
+                di.GlobalCourseNotes = d.GlobalCourseNotes;
+				GetRequirement(ref di);
                 GetForeignLanguageRequirement(ref di);
                 GetNotes(ref di);
             }
@@ -121,8 +122,7 @@ namespace DegreeMapperWebAPI
             {
                 foreach (Note n in list_ucfNotes.OrderBy(x => x.OrderBy))
                 {
-                    //di.Notes.Add(n.Value);
-                    di.GlobalNotes.Add(n.Value);
+                    di.Notes.Add(n.Value);
 				}
             }
             List<Note> list_partnerNotes = DegreeMapperWebAPI.Note.List(di.Id, null).Where(x => x.NoteType == listItemdId).OrderBy(x => x.OrderBy).ToList();
