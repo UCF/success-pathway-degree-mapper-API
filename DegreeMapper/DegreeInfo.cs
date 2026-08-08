@@ -121,7 +121,7 @@ namespace DegreeMapperWebAPI
             {
                 foreach (Note n in list_ucfNotes.OrderBy(x => x.OrderBy))
                 {
-                    di.Notes.Add(n.Value);
+                    //di.Notes.Add(n.Value);
                     di.GlobalNotes.Add(n.Value);
 				}
             }
